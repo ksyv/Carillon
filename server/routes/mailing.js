@@ -28,7 +28,10 @@ router.post('/send', auth(['admin', 'responsable']), async (req, res) => {
             if (i + BATCH_SIZE < recipients.length) await sleep(2000); 
         }
         res.status(200).send("Emails envoyés");
-    } catch (error) { res.status(500).send("Erreur lors de l'envoi."); }
+    } catch (error) { 
+        console.error("🚨 ERREUR SMTP :", error);
+        res.status(500).send("Erreur lors de l'envoi."); 
+    }
 });
 
 router.get('/templates', auth(['admin', 'responsable']), async (req, res) => {
