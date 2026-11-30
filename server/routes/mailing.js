@@ -24,7 +24,7 @@ router.post('/send', auth(['admin', 'responsable']), async (req, res) => {
         const BATCH_SIZE = 40;
         for (let i = 0; i < recipients.length; i += BATCH_SIZE) {
             const batch = recipients.slice(i, i + BATCH_SIZE);
-            await transporter.sendMail({ from: `"Périscolaire Carignan" <${process.env.EMAIL_USER}>`, bcc: batch, replyTo: 'servicescolaire@carignandebordeaux.fr', subject: subject, html: htmlMessage, attachments: inlineAttachments });
+            await transporter.sendMail({ from: `"Périscolaire Carignan" <${process.env.EMAIL_USER}>`, to: process.env.EMAIL_USER, bcc: batch, replyTo: 'servicescolaire@carignandebordeaux.fr', subject: subject, html: htmlMessage, attachments: inlineAttachments });
             if (i + BATCH_SIZE < recipients.length) await sleep(2000); 
         }
         res.status(200).send("Emails envoyés");
